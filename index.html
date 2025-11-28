@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kiko Bim Imóveis - Simulador</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen overflow-hidden flex flex-col">
+
+    <!-- Header Mobile -->
+    <header class="bg-white p-4 shadow-sm flex items-center justify-between z-10 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+            <div class="bg-slate-900 p-2 rounded-lg text-gold shadow-md">
+                <i data-lucide="building-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-base text-slate-900 leading-tight">Kiko Bim Imóveis</h1>
+                <p class="text-[10px] uppercase tracking-wider text-gold-dark font-semibold">Simulador Inteligente</p>
+            </div>
+        </div>
+        <div id="step-indicator" class="text-xs font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded-md">
+            1/6
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app-container" class="flex-1 overflow-y-auto relative w-full max-w-md mx-auto bg-white sm:shadow-xl sm:my-4 sm:rounded-xl">
+        
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-100 h-1">
+            <div id="progress-bar" class="bg-gold h-1 transition-all duration-300" style="width: 16%"></div>
+        </div>
+
+        <!-- Dynamic Content -->
+        <div id="content-area" class="p-6 pb-32 min-h-full flex flex-col relative z-0">
+            <!-- Steps will be injected here by JS -->
+        </div>
+
+    </main>
+
+    <!-- Footer / Actions -->
+    <footer class="fixed bottom-0 left-0 w-full bg-white border-t border-slate-100 p-4 z-20 sm:relative sm:max-w-md sm:mx-auto shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+        <div class="flex gap-3 w-full">
+            <!-- flex-1 garante que ocupem o mesmo espaço quando visíveis -->
+            <button id="btn-back" class="hidden flex-1 btn-secondary justify-center items-center gap-2" onclick="app.prev()">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Voltar
+            </button>
+            <button id="btn-next" class="flex-1 btn-primary justify-center items-center gap-2" onclick="app.next()">
+                Continuar <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <p class="text-[10px] text-center text-slate-400 mt-3">
+            Simulação para simples referência. Valores sujeitos a análise.
+        </p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
